@@ -250,20 +250,7 @@ pip install -r requirements.txt --force-reinstall
 - **Marshmallow**: Data validation
 - **pytest**: Testing framework
 
-## 🚦 Migration from Node.js
 
-This Python version maintains 100% feature parity with the Node.js version:
-
-| Feature | Node.js | Python |
-|---------|---------|--------|
-| Web Framework | Express.js | Flask |
-| Database ORM | better-sqlite3 | SQLAlchemy |
-| PDF Parsing | pdf-parse | PyPDF2 |
-| DOCX Parsing | mammoth | python-docx |
-| HTTP Client | axios | requests |
-| Validation | joi | marshmallow |
-| Testing | jest | pytest |
-| Rate Limiting | express-rate-limit | flask-limiter |
 
 ## 📚 Documentation
 
