@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # GetGSA Python Application
+  app:
+    build: .
+    container_name: getgsa-python
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - FLASK_ENV=production
+      - DATABASE_PATH=/app/data/getgsa.db
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.2
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - ollama
+    networks:
+      - getgsa-network
+    restart: unless-stopped
+
+  # Ollama AI Service
+  ollama:
+    image: ollama/ollama:latest
+    container_name: getgsa-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - getgsa-network
+    restart: unless-stopped
+    # Pull model on startup
+    command: >
+      sh -c "ollama serve & sleep 10 && ollama pull llama3.2 && wait"
+
+volumes:
+  ollama-data:
+    driver: local
+
+networks:
+  getgsa-network:
+    driver: bridge
